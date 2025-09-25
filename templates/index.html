@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}AI Outfit Combiner - Upload Your Clothes{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <h2>Upload Your Clothing Items</h2>
+    <p>Select a top and bottom piece to create a stunning outfit combination</p>
+    
+    <form action="{{ url_for('combine_outfit') }}" method="post" enctype="multipart/form-data" class="upload-form">
+        <div class="upload-section">
+            <div class="upload-group">
+                <label for="top_image" class="upload-label">
+                    <h3>Top (Shirt, Blouse, Jacket, etc.)</h3>
+                    <div class="upload-box">
+                        <input type="file" id="top_image" name="top_image" accept="image/*" required onchange="previewImage(this, 'top-preview')">
+                        <div class="upload-text">
+                            <span>Click to upload or drag and drop</span>
+                            <small>PNG, JPG, JPEG, GIF, WEBP (Max 16MB)</small>
+                        </div>
+                    </div>
+                </label>
+                <img id="top-preview" class="image-preview" style="display: none;" alt="Top preview">
+            </div>
+            
+            <div class="upload-group">
+                <label for="bottom_image" class="upload-label">
+                    <h3>Bottom (Pants, Skirt, Shorts, etc.)</h3>
+                    <div class="upload-box">
+                        <input type="file" id="bottom_image" name="bottom_image" accept="image/*" required onchange="previewImage(this, 'bottom-preview')">
+                        <div class="upload-text">
+                            <span>Click to upload or drag and drop</span>
+                            <small>PNG, JPG, JPEG, GIF, WEBP (Max 16MB)</small>
+                        </div>
+                    </div>
+                </label>
+                <img id="bottom-preview" class="image-preview" style="display: none;" alt="Bottom preview">
+            </div>
+        </div>
+        
+        <button type="submit" class="combine-btn">
+            <span>✨ Combine Into Outfit</span>
+        </button>
+    </form>
+</div>
+{% endblock %}

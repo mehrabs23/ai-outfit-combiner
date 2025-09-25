@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc 
+instance/
+.env
+.env.local
+*.sqlite3
+static/uploads/*
+static/generated/*

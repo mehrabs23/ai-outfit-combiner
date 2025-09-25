@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}AI Outfit Combiner - Your New Outfit{% endblock %}
+
+{% block content %}
+<div class="result-container">
+    <h2>Your AI-Generated Outfit</h2>
+    
+    <div class="result-section">
+        <div class="original-images">
+            <h3>Original Items</h3>
+            <div class="image-pair">
+                <div class="original-item">
+                    <h4>Top</h4>
+                    <img src="{{ url_for('static', filename='uploads/' + top_image) }}" alt="Original top" class="original-image">
+                </div>
+                <div class="plus-sign">+</div>
+                <div class="original-item">
+                    <h4>Bottom</h4>
+                    <img src="{{ url_for('static', filename='uploads/' + bottom_image) }}" alt="Original bottom" class="original-image">
+                </div>
+            </div>
+        </div>
+        
+        <div class="arrow-down">↓</div>
+        
+        <div class="generated-outfit">
+            <h3>Your Combined Outfit</h3>
+            <div class="generated-image-container">
+                <img src="{{ url_for('static', filename='generated/' + generated_image) }}" alt="AI-generated outfit combination" class="generated-image">
+            </div>
+            <p class="outfit-description">AI-generated outfit combining your selected pieces</p>
+        </div>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('home') }}" class="btn btn-primary">Create Another Outfit</a>
+        <button onclick="downloadImage('{{ url_for('static', filename='generated/' + generated_image) }}')" class="btn btn-secondary">Download Outfit</button>
+    </div>
+</div>
+
+<script>
+function downloadImage(imageUrl) {
+    // Create a temporary link element to download the image
+    const link = document.createElement('a');
+    link.href = imageUrl;
+    link.download = 'ai-generated-outfit.png';
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+{% endblock %}
